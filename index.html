@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushi Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, credible portfolio for recruiters and hiring managers
+   IDEA a research journal: each piece of work set as a short case study with a figure
+   PICTURE the Change360 system drawn as a route from intake to Dataverse to Claude to Power BI
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 accent, cool grey; night #0d0e18
+   TYPE Spectral 600 display + Inter text
+   LAYOUT title across the top, system figure full width beneath; phone stacks title, figure, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5b5f6b,#a3a6b8);--blue:light-dark(#1d2bd8,#8b94ff);--rule:light-dark(#dfe1e8,#262a40);--panel:light-dark(#f2f4fa,#151829);--chip:light-dark(#e8eafc,#1f2340);--on:light-dark(#fff,#0d0e18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:700}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+nav .links a:hover{color:var(--blue)}
+.hero{padding-bottom:24px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:19px;color:var(--ink);max-width:62ch;margin-top:16px}
+.side{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:end}
+.side img{width:150px;height:200px;object-fit:cover;border-radius:10px;display:block}
+.intro{text-align:center;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.avatar{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);padding:4px;background:var(--bg);display:block}
+.tagline{color:var(--blue);font-size:15px;font-weight:500;margin:22px 0 10px}
+.intro h1{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(44px,8vw,76px);letter-spacing:-.035em;line-height:1}
+.role{color:var(--blue);font-weight:700;font-size:clamp(19px,2.4vw,24px);margin:16px 0 18px;min-height:1.4em}
+.caret{font-weight:400;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro .lede{color:var(--mute);margin:0 auto}
+.intro .btns{justify-content:center}
+.facts{display:grid;gap:10px;font-size:15px;color:var(--mute);border-left:2px solid var(--blue);padding-left:16px}
+.facts strong{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--blue)}
+.btn.solid{background:var(--blue);color:light-dark(#fff,#0d0e18)}
+.btn.line{color:var(--blue)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fig{position:relative;min-height:300px;margin-top:32px;background:var(--panel);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.case h3{margin:20px 0 8px}
+.case ul{margin:0;padding-left:20px}
+.case li{margin-bottom:8px}
+.result{background:var(--blue);color:light-dark(#fff,#0d0e18);border-radius:10px;padding:24px}
+.result h3{color:inherit;margin:0 0 10px}
+.result p{margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{background:var(--chip);color:var(--ink);font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.result .tag{background:color-mix(in srgb,#fff 18%,transparent);color:inherit}
+.sub{color:var(--mute);margin:-4px 0 24px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+.pcard:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.thumb{height:200px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.pbody p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.shot{margin:16px 0 8px}
+.shot img{width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.dhero.pic{aspect-ratio:auto;background:none;border:0}
+.dhero.pic img{width:100%;display:block;border:1px solid var(--rule);border-radius:12px}
+.lbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;text-decoration:none;color:var(--ink);font-weight:500}
+.lbtn:hover{border-color:var(--blue);color:var(--blue)}
+.pbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-size:20px;margin-bottom:4px}
+.pbody .where{font-size:14px;color:var(--mute);margin-bottom:10px}
+.pbody p{color:var(--mute);font-size:15px}
+.pbody .tags{margin-top:auto;padding-top:10px}
+.more{display:inline-block;margin-top:16px;font-weight:600;color:inherit}
+.dwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:40px}
+.toc{position:sticky;top:84px;align-self:start;font-size:14px}
+.toc b,.aside b{display:block;font-size:13px;color:var(--mute);margin-bottom:10px;font-weight:600}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--rule)}
+.toc a:hover{color:var(--blue);border-left-color:var(--blue)}
+.aside{position:sticky;top:84px;align-self:start}
+.aside .box{border:1px solid var(--rule);border-radius:10px;padding:16px;margin-bottom:16px;font-size:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.dhead h1{font-size:clamp(32px,4.4vw,48px);margin:8px 0 10px}
+.dhead .where{color:var(--mute);margin-bottom:16px}
+.dhero{aspect-ratio:16/7;background:var(--panel);border-radius:12px;overflow:hidden;margin:20px 0 8px;border:1px solid var(--rule)}
+.dhero svg{width:100%;height:100%;display:block}
+.dsec{padding-top:28px}
+.dsec h2{font-size:26px}
+.dsec ul{padding-left:20px;margin:0 0 12px}
+.dsec li{margin-bottom:8px}
+.tldr{background:var(--chip);border-radius:10px;padding:18px 20px;font-size:17px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0}
+.step{flex:1 1 110px;border:1px solid var(--rule);border-radius:10px;padding:14px;background:var(--bg);position:relative}
+.step.hi{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step span{font-size:14px;opacity:.85}
+.step small{display:block;font-size:13px;opacity:.7;margin-bottom:4px}
+@media(max-width:1100px){.dwrap{grid-template-columns:minmax(0,1fr) 220px}.toc{display:none}}
+@media(max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dwrap{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}.flow{flex-direction:column}}
+.alt{background:var(--panel)}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--rule)}
+.job:last-child{border-bottom:1px solid var(--rule)}
+.when{font-size:14px;color:var(--mute)}
+.when strong{display:block;color:var(--ink);font-size:16px}
+.job ul{margin:8px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:22px;display:flex;flex-direction:column}
+.card .where{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.card .tags{margin-top:auto;padding-top:12px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.skills h3{font-size:19px;margin-bottom:10px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.edu div{border-top:2px solid var(--ink);padding-top:12px}
+.edu p{color:var(--mute);font-size:15px;margin:4px 0 0}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:inherit}
+footer a{color:inherit}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:16px}
+.contact dt{opacity:.7}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.small{font-size:13px;opacity:.7;margin-top:28px}
+@media(max-width:860px){.hero .top,.case,.contact{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.side{grid-template-columns:110px minmax(0,1fr)}.side img{width:110px;height:146px}.grid,.skills,.edu{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tok{display:none}.caret{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Ayushi Shah</b>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="home">
+<header class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <img class="avatar" src="photo.jpg" alt="Ayushi Shah" width="140" height="140">
+      <p class="tagline">Building AI into the way teams actually work.</p>
+      <h1>Ayushi Shah</h1>
+      <p class="role" aria-live="polite"><span id="role">AI Automation</span><span class="caret" aria-hidden="true">|</span></p>
+      <p class="lede">MS in Public Policy and Data Analytics at Carnegie Mellon. AI Automation Intern at Xerox, where I built an LLM-powered platform the team uses every day. I start with how a team works today, then use data, machine learning, forecasting, and AI tools to make that work faster and easier to trust.</p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn line" href="https://linkedin.com/in/ayushishah567">LinkedIn</a>
+        <a class="btn line" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="How Change360 works: change requests come in through an intake app, land in a Dataverse data model, Claude summarizes and scores them through the Anthropic API, and Power BI shows leaders the results."><svg id="sys"></svg></div>
+    <p class="cap">How Change360 works, the platform I built at Xerox. Every step is a real part of the system.</p>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Featured work: Change360 at Xerox</h2>
+    <div class="case">
+      <div>
+        <p>The Change Management team was paying for a third-party tool and wanted their own. There was no spec. So I spent the first weeks learning how the team ran a change, from the first request to the final readiness check. Then I built a platform around that process.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>A Dataverse data model of four linked tables: projects, stakeholders, change impacts, and readiness assessments. Every record has role-based access.</li>
+          <li>A tracker app with an intake form, built on the Microsoft Power Platform.</li>
+          <li>Power Automate flows that call the Anthropic Messages API. Claude summarizes records, analyzes risk and readiness, and drafts executive narratives. The results are written back to Dataverse.</li>
+          <li>A bulk upload feature, added after a stakeholder demo, that turns AI generated files into linked records without re-keying.</li>
+          <li>Claude agents and a Copilot Studio agent that answers plain-English questions over live data.</li>
+          <li>Two Power BI dashboards on a star schema with custom DAX measures: a change impact heatmap and a six-dimension readiness scorecard.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="result">
+          <h3>The result</h3>
+          <p>Change360 replaced the paid tool and its recurring license cost. The team uses it every day.</p>
+          <p>I presented the platform to senior management and wrote the handover guide so the team can run and extend it.</p>
+          <div class="tags"><span class="tag">Power Platform</span><span class="tag">Dataverse</span><span class="tag">Power Automate</span><span class="tag">Anthropic API</span><span class="tag">Copilot Studio</span><span class="tag">Power BI</span></div>
+          <a class="more" href="#change360">Read the full case study →</a>
+        </div>
+        <h3>How I think about AI here</h3>
+        <p>AI is easy to try and hard to trust. Claude's output never lands somewhere nobody looks. It goes into records people can check and fix, inside a system with access rules. That is the part I care about most: AI that a team can rely on, not just demo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <div class="job">
+        <div class="when"><strong>Xerox</strong>AI Automation Intern<br>June to August 2026</div>
+        <div>
+          <p>Built Change360, an in-house change management platform on the Microsoft Power Platform with Claude, replacing a paid third-party tool. Designed the data model, the tracker app, the AI integration, and the Power BI reporting, then presented it to senior management.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when"><strong>Carnegie Mellon University</strong>Teaching Assistant, Python Programming<br>2025 to 2026</div>
+        <div><p>Grade weekly Python projects against instructor rubrics for correctness and code style, and run weekly office hours.</p></div>
+      </div>
+      <div class="job">
+        <div class="when"><strong>Triomics</strong>Clinical Research Intern<br>August to November 2024</div>
+        <div>
+          <ul>
+            <li>Translated inclusion and exclusion criteria from more than 100 clinical trial protocols into patient eligibility decisions for oncology recruitment.</li>
+            <li>Extracted, cleaned, and validated data from more than 500 electronic health records, lab results, and patient histories for statistical analysis.</li>
+            <li>Built Excel dashboards to track trial KPIs such as enrollment rates and adverse events.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when"><strong>Tresvista</strong>Inside Sales Analyst<br>November 2023 to April 2024</div>
+        <div>
+          <ul>
+            <li>Managed a Salesforce pipeline of more than 50 private equity and investment banking clients, improving engagement and follow-up rates by 14 percent.</li>
+            <li>Developed outbound strategies through market research and targeted outreach, increasing lead generation by 20 percent.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">AI platforms, machine learning, and consulting work. Click any project to read the full case study.</p>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>AI and automation</h3>
+        <div class="tags"><span class="tag">Anthropic Claude API</span><span class="tag">LLM integration</span><span class="tag">Prompt engineering</span><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">Claude agents</span><span class="tag">Copilot Studio</span><span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">Power Automate</span><span class="tag">Power Apps</span><span class="tag">Dataverse</span><span class="tag">Workflow automation</span><span class="tag">Responsible AI</span></div>
+      </div>
+      <div>
+        <h3>Data science and analytics</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Jupyter</span><span class="tag">SQL</span><span class="tag">Predictive analytics</span><span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Supervised learning</span><span class="tag">Unsupervised learning</span><span class="tag">Model evaluation</span><span class="tag">Time series forecasting</span><span class="tag">Trend analysis</span><span class="tag">Statistical analysis</span><span class="tag">Exploratory data analysis</span><span class="tag">Data cleaning and validation</span><span class="tag">Excel</span></div>
+      </div>
+      <div>
+        <h3>BI, reporting and strategy</h3>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Tableau</span><span class="tag">Looker</span><span class="tag">Looker Studio</span><span class="tag">Google Sheets</span><span class="tag">Data visualization</span><span class="tag">Dashboards</span><span class="tag">KPI tracking</span><span class="tag">Benchmarking</span><span class="tag">Market research</span><span class="tag">Executive presentations</span><span class="tag">Salesforce</span></div>
+      </div>
+    </div>
+    <h2 style="margin-top:48px">Education</h2>
+    <div class="edu">
+      <div>
+        <h3>Carnegie Mellon University</h3>
+        <p>MS, Public Policy Management and Data Analytics. Expected May 2027. GPA 3.5. Coursework includes Responsible AI and Introduction to AI.</p>
+      </div>
+      <div>
+        <h3>Symbiosis International University</h3>
+        <p>BBA, Information Technology. Graduated December 2023. Pune, India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<main id="detail" hidden></main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm looking for full-time roles starting after May 2027, in data science, data analytics, AI strategy, and helping organizations adopt AI responsibly. If your team is working on that, I'd love to hear from you.</p>
+      </div>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:ayushis2@andrew.cmu.edu">ayushis2@andrew.cmu.edu</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ayushishah567">linkedin.com/in/ayushishah567</a></dd>
+        <dt>Based in</dt><dd>Pittsburgh, Pennsylvania</dd>
+      </dl>
+    </div>
+    <p class="small">© 2026 Ayushi Shah</p>
+  </div>
+</footer>
+
+<script>
+{
+const s=document.getElementById('sys');
+const steps=[
+  {t:'Intake app',d:'Teams log a change'},
+  {t:'Dataverse',d:'4 linked tables, role-based access'},
+  {t:'Power Automate',d:'Flows move the data'},
+  {t:'Claude API',d:'Summaries, risk, briefs'},
+  {t:'Power BI',d:'Heatmap and readiness scorecard'}
+];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;
+  const cs=getComputedStyle(document.documentElement);
+  const vertical=W<600;
+  const n=steps.length;
+  let out='';
+  const pad=vertical?24:32;
+  if(!vertical){
+    const gap=16,bw=(W-pad*2-gap*(n-1))/n,bh=Math.min(150,H-110),y=(H-bh)/2+10;
+    const cy=y+bh/2;
+    out+=`<line x1="${pad+bw/2}" y1="${cy}" x2="${W-pad-bw/2}" y2="${cy}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>`;
+    steps.forEach((st,i)=>{
+      const x=pad+i*(bw+gap);
+      const hi=i===3;
+      out+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${hi?'var(--blue)':'var(--bg)'}" stroke="${hi?'var(--blue)':'var(--rule)'}" stroke-width="1.5"/>`;
+      out+=`<text x="${x+16}" y="${y+30}" font-size="13" fill="${hi?'var(--on)':'var(--mute)'}" font-family="Inter,sans-serif">Step ${i+1}</text>`;
+      out+=`<text x="${x+16}" y="${y+62}" font-size="${bw<170?18:22}" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${st.t}</text>`;
+      const words=st.d.split(' ');let line='',ly=y+92;const max=Math.floor((bw-28)/7.4);
+      words.forEach(w=>{if((line+' '+w).trim().length>max){out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;line=w;ly+=20}else line+=' '+w});
+      out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;
+    });
+    out+=`<text x="${pad}" y="${y+bh+36}" font-size="14" fill="var(--mute)" font-family="Inter,sans-serif">Claude's output is written back to Dataverse, so people can review and correct it.</text>`;
+    out+=`<circle class="tok" r="7" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"><animate attributeName="cx" values="${pad+bw/2};${W-pad-bw/2}" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="${y-14};${y-14}" dur="6s" repeatCount="indefinite"/></circle>`;
+  }else{
+    const gap=12,bh=(H-pad*2-gap*(n-1))/n,bw=W-pad*2;
+    out+=`<line x1="${pad+18}" y1="${pad+bh/2}" x2="${pad+18}" y2="${H-pad-bh/2}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>`;
+    steps.forEach((st,i)=>{
+      const y=pad+i*(bh+gap);const hi=i===3;
+      out+=`<rect x="${pad}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${hi?'var(--blue)':'var(--bg)'}" stroke="${hi?'var(--blue)':'var(--rule)'}" stroke-width="1.5"/>`;
+      out+=`<text x="${pad+16}" y="${y+bh/2-4}" font-size="19" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${st.t}</text>`;
+      out+=`<text x="${pad+16}" y="${y+bh/2+18}" font-size="14" fill="${hi?'var(--on)':'var(--mute)'}" font-family="Inter,sans-serif">${st.d}</text>`;
+    });
+  }
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+{
+const el=document.getElementById('role');
+const roles=['AI Automation','Data Science','Data Analytics','AI Strategy','Machine Learning'];
+const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(el&&!still){let r=0,i=roles[0].length,del=true;
+const tick=()=>{const w=roles[r];
+if(del){i--;el.textContent=w.slice(0,i);if(i===0){del=false;r=(r+1)%roles.length}setTimeout(tick,i===0?300:45)}
+else{const n=roles[r];i++;el.textContent=n.slice(0,i);if(i===n.length){del=true;setTimeout(tick,1800)}else setTimeout(tick,85)}};
+setTimeout(tick,1800)}
+}
+{
+const B='var(--blue)',R='var(--rule)',P='var(--bg)',M='var(--mute)',I='var(--ink)';
+const box=(x,y,w,h,fill,stroke)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke||R}" stroke-width="1.5"/>`;
+const bar=(x,y,w,c,o)=>`<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="${c||M}" opacity="${o||.35}"/>`;
+const T={
+change360:()=>{let o=`<line x1="60" y1="110" x2="340" y2="110" stroke="${B}" stroke-width="4"/>`;
+ ['Intake','Dataverse','Automate','Claude','Power BI'].forEach((t,i)=>{const x=20+i*74,hi=i===3;o+=box(x,78,64,64,hi?B:P,hi?B:R)+`<text x="${x+32}" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="${hi?'var(--on)':I}" font-family="Inter,sans-serif">${t}</text>`});
+ o+=box(40,160,320,40,P)+bar(56,170,120,B,.8)+bar(56,184,200)+bar(270,170,70,B,.4);return o},
+hillview:()=>{let o=box(24,60,90,70,P)+`<path d="M24 66 L69 100 L114 66" fill="none" stroke="${M}" stroke-width="2"/>`+`<text x="69" y="150" text-anchor="middle" font-size="12" fill="${M}" font-family="Inter,sans-serif">800 leads / month</text>`;
+ o+=box(150,50,100,90,P);for(let r=0;r<5;r++)for(let c=0;c<3;c++)o+=`<rect x="${160+c*28}" y="${60+r*15}" width="24" height="10" rx="2" fill="${M}" opacity="${r===0?.6:.2}"/>`;
+ o+=`<path d="M118 95 H146 M254 95 H282" stroke="${B}" stroke-width="3" marker-end="url(#ah)"/>`;
+ for(let i=0;i<4;i++){const x=296+(i%2)*40,y=58+Math.floor(i/2)*52;o+=`<circle cx="${x}" cy="${y}" r="10" fill="${M}" opacity=".5"/><rect x="${x-14}" y="${y+12}" width="28" height="22" rx="10" fill="${M}" opacity=".35"/>`}
+ o+=`<circle cx="200" cy="180" r="18" fill="none" stroke="${B}" stroke-width="3"/><path d="M200 168 V180 H210" stroke="${B}" stroke-width="3" fill="none"/><text x="226" y="185" font-size="12" font-weight="600" fill="${B}" font-family="Inter,sans-serif">12 to 24 hr replies</text>`;return o},
+crm:()=>{let o=box(20,20,360,180,P)+`<rect x="20" y="20" width="80" height="180" rx="8" fill="${B}" opacity=".12"/>`;for(let i=0;i<5;i++)o+=bar(32,40+i*22,52,B,.5);
+ [[116,36],[248,36],[116,118],[248,118]].forEach(([x,y],i)=>{o+=box(x,y,120,70,P)+bar(x+12,y+14,i%2?60:80,i===0?B:I,i===0?.9:.6)+bar(x+12,y+32,96)+bar(x+12,y+48,70)});return o},
+county:()=>{let o='',s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const cs=[B,'#e07a2f','#1f9d6b'];const ctr=[[110,90],[230,150],[310,70]];
+ ctr.forEach(([cx,cy],k)=>{for(let i=0;i<26;i++){const a=rnd()*6.28,r=rnd()*42;o+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r*.8).toFixed(1)}" r="4.5" fill="${cs[k]}" opacity=".75"/>`}});
+ o+=`<path d="M30 200 H380 M30 200 V20" stroke="${R}" stroke-width="2"/>`;return o},
+flight:()=>{let pts='',f='',s=3;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<=20;i++){const x=30+i*12,y=140-Math.sin(i/2.2)*30-i*1.6+rnd()*14;pts+=`${x},${y.toFixed(1)} `;if(i===20)f=`${x},${y.toFixed(1)} `}
+ for(let i=21;i<=29;i++){const x=30+i*12,y=140-Math.sin(i/2.2)*30-i*1.6;f+=`${x},${y.toFixed(1)} `}
+ return `<path d="M30 200 H380 M30 200 V20" stroke="${R}" stroke-width="2"/><polyline points="${pts}" fill="none" stroke="${I}" stroke-width="2.5" opacity=".7"/><polyline points="${f}" fill="none" stroke="${B}" stroke-width="3" stroke-dasharray="6 5"/><path d="M300 40 l30 8 l-30 8 l6 -8 z" fill="${B}"/><text x="272" y="190" font-size="12" font-weight="600" fill="${B}" font-family="Inter,sans-serif">forecast</text>`}
+};
+const svg=k=>`<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${B}"/></marker></defs>${T[k]()}</svg>`;
+const flow=st=>`<div class="flow">${st.map((x,i)=>`<div class="step${x.hi?' hi':''}"><small>Step ${i+1}</small><b>${x.t}</b><span>${x.d}</span></div>`).join('')}</div>`;
+const tags=t=>`<div class="tags">${t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
+const PR=[
+{id:'change360',img:'change360-workflow.png',title:'Change360: an AI-powered change management platform',short:'Change360',where:'Xerox, AI Automation Intern, summer 2026',
+ blurb:'An in-house platform on the Microsoft Power Platform with Claude built in. It replaced a paid third-party tool, and the Change Management team uses it every day.',
+ tags:['AI automation','LLMs','Power Platform','Power BI'],stack:['Microsoft Power Platform','Dataverse','Power Apps','Power Automate','Anthropic Messages API','Claude agents','Copilot Studio','Power BI','DAX'],
+ secs:[
+ ['TLDR',`<p class="tldr">I built Change360 from a blank page during my internship at Xerox. It runs on the Microsoft Power Platform, uses Claude through the Anthropic API, and replaced a paid change management tool. The team uses it every day.</p>`],
+ ['The problem',`<p>The Change Management team was paying for a third-party tool and wanted their own. There was no spec. So I spent the first weeks learning how the team ran a change, from the first request to the final readiness check. Then I built the platform around that process instead of a generic list.</p>`],
+ ['How it works',`<p>Five layers, all on the Microsoft 365 tools Xerox already had. Teams capture changes, Power Apps runs the workflow, Dataverse holds one auditable record, Claude adds the AI layer through the API, and Power BI turns it into insight.</p><figure class="shot"><img src="img/change360-workflow.png" alt="The Change360 workflow, from my internship presentation to Xerox leadership" loading="lazy"><figcaption>The Change360 workflow, from my internship presentation to Xerox leadership</figcaption></figure><p>Claude's output is written back to Dataverse, so people can review and correct it.</p>`],
+ ['The data model',`<p>Four related Dataverse tables: projects, stakeholders, change impacts, and readiness assessments, plus a business area master list. The schema follows the team's change method, and every record is permission scoped and auditable.</p>`],
+ ['The AI layer',`<ul><li>Power Automate HTTP actions call the Anthropic Messages API to generate project briefs, summarize records, analyze risk and readiness, and draft executive narratives. Results are saved back to the record.</li><li>Three Claude agents: an OCM Analyst agent for readiness scoring and adoption diagnosis, an OCM and project management hybrid agent with five stage gates, and a Change Comms agent.</li><li>Ask Change360, a Copilot Studio agent inside the app with five skills, answers plain-English questions over live Dataverse data. It is read only.</li></ul>`],
+ ['Bulk upload',`<p>In a stakeholder demo, the team asked for a way to bring agent output into the app without retyping it. I built three bulk upload flows that parse tab-delimited files and create linked records.</p>`],
+ ['Reporting',`<p>Power BI dashboards on a star schema with custom DAX measures, including USERELATIONSHIP. They show a change impact heatmap and a readiness scorecard across six dimensions, plus forms received and due, stuck items, and adoption.</p>`],
+ ['Result',`<p>Change360 replaced the paid tool and its recurring license cost, and the team runs on it daily. I presented the platform to senior management and wrote the handover and reference guide so the team can run and extend it.</p>`]]},
+{id:'hillview',img:'hv-cover.jpg',thumb:'hv-thumb.jpg',title:'Hillview Motorsports: an operating model for a growing dealership',short:'Hillview Motorsports',where:'Consulting engagement, CMU, fall 2026',
+ blurb:'Helped a $30M, two-store powersports dealership run without the owner on site every day: a new org design, written decision lines, and tools they already pay for.',
+ tags:['Consulting','Org design','Process improvement','Lightspeed DMS'],stack:['Stakeholder interviews','Activity log analysis','Org design','Process mapping','Lightspeed DMS','Benchmarking'],
+ secs:[
+ ['TLDR',`<p class="tldr">With a four-person CMU consulting team, I helped Hillview Motorsports, a two-location powersports dealership with about $30M in revenue, design how the business runs after it merges into one building in January. We handed over an operating kit on December 4, 2026.</p>`+'<figure class="shot"><img src="img/hv-objectives.jpg" alt="Every objective mapped to a working tool" loading="lazy"><figcaption>Every objective mapped to a working tool</figcaption></figure>'],
+ ['The problem',`<p>The owner wanted to step back from daily operations and work fewer, more predictable hours. But eleven managers reported to him, he was everyone's backup, and decision limits lived in people's heads. The dealership already paid for Lightspeed, but nobody owned it.</p>`],
+ ['How we found it',`<ul><li>13 staff interviews</li><li>Owner activity logs: 156 entries over 11 days</li><li>A walkthrough of the Lightspeed dealer management system</li><li>Outside evidence on span of control, financial controls, and dealer lead response</li></ul>`],
+ ['Org design',`<p>We tested five structures. The one that scored best cuts the owner's direct reports from eleven to six, with a lead and a named backup for sales, finance, parts, service, and the office.</p>`+'<figure class="shot"><img src="img/hv-org.jpg" alt="Eleven direct reports become six" loading="lazy"><figcaption>Eleven direct reports become six</figcaption></figure>'],
+ ['Using the tools they own',`<p>The Lightspeed Handbook names an owner, setup steps, and links for each tool: a morning money email, a daily deals report that flags thin margins, a vendor coding sheet, a parts buyer's guide, and a lead follow-up sweep. Together they take 3 to 5 hours a week of checks and deal review off the owner's desk.</p>`+'<figure class="shot"><img src="img/hv-lightspeed.jpg" alt="Lightspeed Handbook: small setup, weekly time back" loading="lazy"><figcaption>Lightspeed Handbook: small setup, weekly time back</figcaption></figure>'],
+ ['Impact',`<p>Most weeks drop from 60 to 70 hours to the mid-40s. The one-time cost is about 100 staff hours and one paid training day, with no new hires. It also avoids a full-time manager, which would cost well over $100K a year.</p>`+'<figure class="shot"><img src="img/hv-impact.jpg" alt="What it costs and what the owner gets back" loading="lazy"><figcaption>What it costs and what the owner gets back</figcaption></figure>'],
+ ['Roadmap and handover',`<p>A December pilot, leads starting with the January move, then buyer's guides and a 90-day review through April. We delivered an implementation checklist, a decision guide, the Lightspeed Handbook, the org design and task map, lead letters and templates, and a scorecard with the full report.</p>`+'<figure class="shot"><img src="img/hv-roadmap.jpg" alt="December to April roadmap" loading="lazy"><figcaption>December to April roadmap</figcaption></figure>']]},
+{id:'crm-prototype',img:'strata-dashboard.jpg',thumb:'strata-thumb.jpg',title:'Strata: an AI-assisted CRM workspace',short:'Strata CRM workspace',where:'Personal project',
+ blurb:'A working CRM prototype built with Claude Code and Cursor. AI drafts the day\'s priorities, flags accounts going cold, tracks commitments, and writes meeting prep briefs.',
+ tags:['Claude Code','Cursor','AI product','Prototyping'],stack:['Claude Code','Cursor','ChatGPT','Perplexity','HTML','CSS','JavaScript','GitHub Pages'],
+ links:[['Live demo','https://ayushi-a-shah.github.io/strata-crm-prototype/']],
+ secs:[
+ ['TLDR',`<p class="tldr">Strata is an interactive CRM workspace for a go-to-market team. It turns account activity into a short daily list of AI-suggested actions, flags accounts that have gone quiet, and builds a one-page brief before every call.</p>`],
+ ['The dashboard',`<p>The day opens with an Ask Strata search bar, four team metrics, and today's priorities, capped at five. Each priority has an AI-drafted next step and a plain reason for it. The rep can approve, edit, or snooze.</p>`+'<figure class="shot"><img src="img/strata-dashboard.jpg" alt="Dashboard with Ask Strata, team metrics, and today\'s priorities" loading="lazy"><figcaption>Dashboard with Ask Strata, team metrics, and today\'s priorities</figcaption></figure>'],
+ ['Accounts',`<p>Every account shows its tier, status, last interaction, owner, and an AI-suggested next action, with filters for active, at risk, nurture, and closed.</p>`+'<figure class="shot"><img src="img/strata-accounts.jpg" alt="All accounts, with AI-suggested next actions" loading="lazy"><figcaption>All accounts, with AI-suggested next actions</figcaption></figure>'],
+ ['Re-engagement alerts',`<p>Each tier has its own silence threshold. When an account passes it, Strata raises an alert with the context and a suggested approach, so a warm nudge goes out before the deal goes cold.</p>`+'<figure class="shot"><img src="img/strata-alerts.jpg" alt="Re-engagement alerts by tier threshold" loading="lazy"><figcaption>Re-engagement alerts by tier threshold</figcaption></figure>'],
+ ['Prep briefs',`<p>Before a call, Strata assembles a one-page brief: the last three interactions, open commitments on both sides, a sentiment trend, and suggested talking points.</p>`+'<figure class="shot"><img src="img/strata-brief.jpg" alt="A meeting prep brief opened from the dashboard" loading="lazy"><figcaption>A meeting prep brief opened from the dashboard</figcaption></figure>'],
+ ['How I built it',`<p>I built Strata with AI coding tools: Claude Code and Cursor for the build, ChatGPT and Perplexity for research and copy. I directed the tools through prompts and reviewed and tested what they produced. It is a single-page app hosted on GitHub Pages, with sample accounts.</p>`]]},
+{id:'county-health',img:'county-thumb.png',title:'Machine learning on county health outcomes',short:'Allegheny County health analysis',where:'Carnegie Mellon University',
+ blurb:'Clustering and supervised models on County Health Rankings data for U.S. counties. Random Forest predicted premature death with an R² of 0.81.',
+ tags:['Python','scikit-learn','Random Forest','K-Means'],stack:['Python','pandas','NumPy','scikit-learn','Matplotlib','Seaborn','Jupyter'],
+ links:[['GitHub','https://github.com/Ayushi-A-Shah/Allegheny_County_Health_Analysis']],
+ secs:[
+ ['TLDR',`<p class="tldr">I used clustering and supervised machine learning on the County Health Rankings &amp; Roadmaps 2025 dataset to find what drives premature death across 3,142 U.S. counties, then compared Allegheny County to the national median and turned the results into policy recommendations.</p>`],
+ ['The question',`<p>Public health outcomes come from a mix of socioeconomic, environmental, and behavioral factors. I wanted to see which of those factors best predict premature death, and where Allegheny County stands against the rest of the country.</p>`],
+ ['Data',`<p>The data is the County Health Rankings &amp; Roadmaps analytic file (2025), which brings together county-level indicators on health outcomes and behaviors, clinical care access, social and economic factors, and the physical environment. Most features had fewer than 6% missing values. The biggest gaps were in provider availability, so I filled missing values with each column's median. Outliers such as injury deaths showed real variation between counties, so I kept them.</p>`+'<figure class="shot"><img src="img/county-premature-death.png" alt="Distribution of premature death across counties" loading="lazy"><figcaption>Distribution of premature death across counties</figcaption></figure>'],
+ ['Clustering',`<p>I scaled the features and ran MiniBatch K-Means. Both the elbow method and the silhouette score pointed to two clusters as the best balance of cohesion and separation.</p>`+'<figure class="shot"><img src="img/county-silhouette.png" alt="Silhouette score by number of clusters, highest at k=2" loading="lazy"><figcaption>Silhouette score by number of clusters, highest at k=2</figcaption></figure>'],
+ ['Predicting premature death',`<p>I trained a Random Forest regressor and a Lasso regression with cross-validation, then compared them on the test set.</p><ul><li>Random Forest: RMSE 1,768.5, R² 0.810</li><li>Lasso: RMSE 1,941.1, R² 0.771</li></ul><p>Random Forest won on both test scores and cross-validated R², which shows it captures nonlinear relationships that the linear model misses.</p>`+'<figure class="shot"><img src="img/county-pred-actual.png" alt="Predicted vs actual premature death: Random Forest (left) and Lasso (right)" loading="lazy"><figcaption>Predicted vs actual premature death: Random Forest (left) and Lasso (right)</figcaption></figure>'],
+ ['What drives it',`<p>Children in poverty and injury deaths were by far the strongest predictors, followed by income inequality, driving alone to work, and the food environment index. Lasso pointed to the same small set of features.</p>`+'<figure class="shot"><img src="img/county-importance.png" alt="Random Forest top five feature importances" loading="lazy"><figcaption>Random Forest top five feature importances</figcaption></figure>'],
+ ['Allegheny County findings',`<ul><li>Children in poverty is below the national median (15.2% vs 17.9%), a good sign worth protecting.</li><li>Injury deaths are noticeably higher (108 vs 97 per 100,000), which points to road safety, overdose prevention, and community health programs.</li><li>Income inequality is above the national median, so workforce and income support matter.</li><li>Fewer people drive alone to work (63% vs 78%), and food access is better than the median.</li></ul><p>In short: Allegheny's strengths are lower child poverty and strong food access. Injury deaths and income inequality are where it lags.</p>`],
+ ['Next steps',`<ul><li>Compare across multiple counties.</li><li>Try dimensionality reduction such as PCA and UMAP, and other clustering methods.</li><li>Build an interactive dashboard for policymakers.</li></ul>`]]},
+{id:'flight-delays',img:'flight-trend.png',title:'Forecasting U.S. flight delays',short:'Flight delay forecasting',where:'Carnegie Mellon University',
+ blurb:'Time series forecasting on 20 years of BTS flight data. Compared Naive, Exponential Smoothing, ARIMA, and SARIMA models by region with rolling evaluation.',
+ tags:['Python','Time series','Forecasting','statsmodels'],stack:['Python','pandas','NumPy','Matplotlib','Seaborn','statsmodels','scikit-learn','Jupyter'],
+ links:[['GitHub','https://github.com/Ayushi-A-Shah/Flight-Delay-Forecasting']],
+ secs:[
+ ['TLDR',`<p class="tldr">I analyzed monthly U.S. flight delays from 2004 to 2024 using Bureau of Transportation Statistics data, compared patterns across five regions, and built forecasting models to predict monthly delay totals.</p><p>The work covers trend analysis, seasonality decomposition, heatmaps and correlation analysis, a breakdown of delay categories, and a full forecasting pipeline with model evaluation.</p>`],
+ ['The question',`<p>Flight delays cost airlines millions and affect millions of passengers. I wanted to know how delay patterns differ across U.S. regions, which months run worst, which delay types dominate, and how well classical models can forecast what comes next.</p>`+'<figure class="shot"><img src="img/flight-trend.png" alt="Monthly flight delays by region, 2004 to 2024" loading="lazy"><figcaption>Monthly flight delays by region, 2004 to 2024</figcaption></figure>'],
+ ['Seasonality',`<p>Delays spike in the summer months across every region, with a second rise in December. The West and the South show stronger seasonal swings than the Midwest and Northeast.</p>`+'<figure class="shot"><img src="img/flight-seasonal.png" alt="Average monthly delay pattern by region" loading="lazy"><figcaption>Average monthly delay pattern by region</figcaption></figure>'],
+ ['Forecasting',`<p>I compared a naive baseline, double and triple exponential smoothing, ARIMA, and auto-ARIMA with and without seasonality. I tested each with rolling cutoffs across different periods, including the 2020 drop.</p>`+'<figure class="shot"><img src="img/flight-cutoff.png" alt="Train, test, and model forecasts at the 2020 cutoff" loading="lazy"><figcaption>Train, test, and model forecasts at the 2020 cutoff</figcaption></figure>'],
+ ['Results',`<p>I scored every model with RMSE and MAPE on rolling forecast windows and checked residual diagnostics.</p><ul><li>SARIMA consistently beat the naive baseline and exponential smoothing.</li><li>Delays spike in summer in every region.</li><li>The West and South show stronger seasonal effects than the Midwest and Northeast.</li><li>Late aircraft and NAS delays make up most delay minutes.</li></ul>`+'<figure class="shot"><img src="img/flight-rmse.png" alt="Model comparison by region, RMSE (lower is better)" loading="lazy"><figcaption>Model comparison by region, RMSE (lower is better)</figcaption></figure>'],
+ ['Next steps',`<ul><li>Try machine learning models such as Random Forest Regressor and XGBoost.</li><li>Add airport-level features for more detail.</li><li>Explore LSTM or NeuralProphet for longer-term forecasts.</li><li>Build a Streamlit dashboard.</li></ul>`]]}
+];
+const by={};PR.forEach(p=>by[p.id]=p);
+const key=id=>id==='crm-prototype'?'crm':id==='county-health'?'county':id==='flight-delays'?'flight':id;
+document.getElementById('pgrid').innerHTML=PR.map(p=>`<a class="pcard${p.wide?' wide':''}" href="#${p.id}"><div class="thumb">${p.img?`<img src="img/${p.thumb||p.img}" alt="" loading="lazy"${p.id==='hillview'?' style="object-position:center"':p.id==='county-health'?' style="object-position:top center"':''}>`:svg(key(p.id))}</div><div class="pbody"><h3>${p.short}</h3><div class="where">${p.where}</div><p>${p.blurb}</p>${tags(p.tags.slice(0,3))}</div></a>`).join('');
+const home=document.getElementById('home'),det=document.getElementById('detail');
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const show=()=>{const h=location.hash.slice(1);const p=by[h];
+ if(p){const sid=x=>p.id+'-'+slug(x);
+  det.innerHTML=`<div class="band"><div class="dwrap"><nav class="toc" aria-label="On this page"><b>On this page</b>${p.secs.map(x=>`<a href="#${sid(x[0])}">${x[0]}</a>`).join('')}</nav>
+  <article><a class="back" href="#projects">← All projects</a><div class="dhead"><h1>${p.title}</h1><div class="where">${p.where}</div>${tags(p.tags)}</div>
+  ${p.img?'':`<div class="dhero">${svg(key(p.id))}</div>`}
+  ${p.secs.map(x=>`<section class="dsec" id="${sid(x[0])}"><h2>${x[0]}</h2>${x[1]}</section>`).join('')}
+  <p style="margin-top:32px"><a class="back" href="#projects">← All projects</a></p></article>
+  <aside class="aside">${p.links?`<div class="box"><b>Links</b>${p.links.map(l=>`<a class="lbtn" href="${l[1]}">↗ ${l[0]}</a>`).join('')}</div>`:''}<div class="box"><b>Tech stack</b>${tags(p.stack)}</div><div class="box"><b>More projects</b>${PR.filter(q=>q.id!==p.id).map(q=>`<a href="#${q.id}" style="display:block;padding:6px 0">${q.short}</a>`).join('')}</div></aside></div></div>`;
+  home.hidden=true;det.hidden=false;window.scrollTo(0,0);document.title=p.short+' | Ayushi Shah';}
+ else{const inDet=!det.hidden&&h&&det.querySelector('#'+CSS.escape(h));
+  if(inDet){det.querySelector('#'+CSS.escape(h)).scrollIntoView();return}
+  if(!det.hidden){det.hidden=true;home.hidden=false;document.title='Ayushi Shah';}
+  const t=h&&document.getElementById(h);if(t)t.scrollIntoView();}
+};
+window.addEventListener('hashchange',show);show();
+}
+
+</script>
+</body>
+</html>
