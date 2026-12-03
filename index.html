@@ -177,8 +177,6 @@ footer a{color:inherit}
         <a class="btn line" href="#contact">Contact</a>
       </div>
     </div>
-    <div class="fig" id="fig" role="img" aria-label="How Change360 works: change requests come in through an intake app, land in a Dataverse data model, Claude summarizes and scores them through the Anthropic API, and Power BI shows leaders the results."><svg id="sys"></svg></div>
-    <p class="cap">How Change360 works, the platform I built at Xerox. Every step is a real part of the system.</p>
   </div>
 </header>
 
@@ -310,52 +308,6 @@ footer a{color:inherit}
 </footer>
 
 <script>
-{
-const s=document.getElementById('sys');
-const steps=[
-  {t:'Intake app',d:'Teams log a change'},
-  {t:'Dataverse',d:'4 linked tables, role-based access'},
-  {t:'Power Automate',d:'Flows move the data'},
-  {t:'Claude API',d:'Summaries, risk, briefs'},
-  {t:'Power BI',d:'Heatmap and readiness scorecard'}
-];
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;
-  const cs=getComputedStyle(document.documentElement);
-  const vertical=W<600;
-  const n=steps.length;
-  let out='';
-  const pad=vertical?24:32;
-  if(!vertical){
-    const gap=16,bw=(W-pad*2-gap*(n-1))/n,bh=Math.min(150,H-110),y=(H-bh)/2+10;
-    const cy=y+bh/2;
-    out+=`<line x1="${pad+bw/2}" y1="${cy}" x2="${W-pad-bw/2}" y2="${cy}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>`;
-    steps.forEach((st,i)=>{
-      const x=pad+i*(bw+gap);
-      const hi=i===3;
-      out+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${hi?'var(--blue)':'var(--bg)'}" stroke="${hi?'var(--blue)':'var(--rule)'}" stroke-width="1.5"/>`;
-      out+=`<text x="${x+16}" y="${y+30}" font-size="13" fill="${hi?'var(--on)':'var(--mute)'}" font-family="Inter,sans-serif">Step ${i+1}</text>`;
-      out+=`<text x="${x+16}" y="${y+62}" font-size="${bw<170?18:22}" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${st.t}</text>`;
-      const words=st.d.split(' ');let line='',ly=y+92;const max=Math.floor((bw-28)/7.4);
-      words.forEach(w=>{if((line+' '+w).trim().length>max){out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;line=w;ly+=20}else line+=' '+w});
-      out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;
-    });
-    out+=`<text x="${pad}" y="${y+bh+36}" font-size="14" fill="var(--mute)" font-family="Inter,sans-serif">Claude's output is written back to Dataverse, so people can review and correct it.</text>`;
-    out+=`<circle class="tok" r="7" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"><animate attributeName="cx" values="${pad+bw/2};${W-pad-bw/2}" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="${y-14};${y-14}" dur="6s" repeatCount="indefinite"/></circle>`;
-  }else{
-    const gap=12,bh=(H-pad*2-gap*(n-1))/n,bw=W-pad*2;
-    out+=`<line x1="${pad+18}" y1="${pad+bh/2}" x2="${pad+18}" y2="${H-pad-bh/2}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>`;
-    steps.forEach((st,i)=>{
-      const y=pad+i*(bh+gap);const hi=i===3;
-      out+=`<rect x="${pad}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${hi?'var(--blue)':'var(--bg)'}" stroke="${hi?'var(--blue)':'var(--rule)'}" stroke-width="1.5"/>`;
-      out+=`<text x="${pad+16}" y="${y+bh/2-4}" font-size="19" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${st.t}</text>`;
-      out+=`<text x="${pad+16}" y="${y+bh/2+18}" font-size="14" fill="${hi?'var(--on)':'var(--mute)'}" font-family="Inter,sans-serif">${st.d}</text>`;
-    });
-  }
-  s.innerHTML=out;
-};
-const ro=new ResizeObserver(draw);ro.observe(s);
-}
 {
 const el=document.getElementById('role');
 const roles=['AI Automation','Data Science','Data Analytics','AI Strategy','Machine Learning'];
