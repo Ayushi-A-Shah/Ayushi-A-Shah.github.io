@@ -327,7 +327,7 @@ const draw=()=>{
   let out='';
   const pad=vertical?24:32;
   if(!vertical){
-    const gap=16,bw=(W-pad*2-gap*(n-1))/n,cpl=Math.max(6,Math.floor((bw-30)/8.2));const wrap=d=>{const L=[];let l='';d.split(' ').forEach(w=>{if((l+' '+w).trim().length>cpl&&l){L.push(l.trim());l=w}else l+=' '+w});L.push(l.trim());return L};const ml=Math.max(...steps.map(x=>wrap(x.d).length));let fs=Math.min(bw<170?18:22,...steps.map(z=>(bw-30)/(z.t.length*0.6)));const tw=fs<16;if(tw)fs=Math.min(bw<170?18:22,...steps.map(z=>(bw-30)/(Math.max(...z.t.split(' ').map(q=>q.length))*0.6)));const tl=z=>tw&&z.t.length*0.6*fs>bw-30?z.t.split(' '):[z.t];const toff=tw?Math.max(...steps.map(z=>tl(z).length-1))*Math.round(fs*1.2):0;const bh=Math.max(Math.min(150,H-110),92+toff+(ml-1)*20+22),y=Math.max(8,(H-bh)/2-6);
+    const gap=16,bw=(W-pad*2-gap*(n-1))/n,bh=Math.min(150,H-110),y=(H-bh)/2+10;
     const cy=y+bh/2;
     out+=`<line x1="${pad+bw/2}" y1="${cy}" x2="${W-pad-bw/2}" y2="${cy}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>`;
     steps.forEach((st,i)=>{
@@ -335,8 +335,10 @@ const draw=()=>{
       const hi=i===3;
       out+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${hi?'var(--blue)':'var(--bg)'}" stroke="${hi?'var(--blue)':'var(--rule)'}" stroke-width="1.5"/>`;
       out+=`<text x="${x+16}" y="${y+30}" font-size="13" fill="${hi?'var(--on)':'var(--mute)'}" font-family="Inter,sans-serif">Step ${i+1}</text>`;
-      tl(st).forEach((tt,k)=>{out+=`<text x="${x+16}" y="${y+62+k*Math.round(fs*1.2)}" font-size="${fs.toFixed(1)}" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${tt}</text>`});
-      wrap(st.d).forEach((ln,j)=>{out+=`<text x="${x+16}" y="${y+92+toff+j*20}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${ln}</text>`});
+      out+=`<text x="${x+16}" y="${y+62}" font-size="${bw<170?18:22}" font-weight="600" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${st.t}</text>`;
+      const words=st.d.split(' ');let line='',ly=y+92;const max=Math.floor((bw-28)/7.4);
+      words.forEach(w=>{if((line+' '+w).trim().length>max){out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;line=w;ly+=20}else line+=' '+w});
+      out+=`<text x="${x+16}" y="${ly}" font-size="14" fill="${hi?'var(--on)':'var(--ink)'}" font-family="Inter,sans-serif">${line.trim()}</text>`;
     });
     out+=`<text x="${pad}" y="${y+bh+36}" font-size="14" fill="var(--mute)" font-family="Inter,sans-serif">Claude's output is written back to Dataverse, so people can review and correct it.</text>`;
     out+=`<circle class="tok" r="7" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"><animate attributeName="cx" values="${pad+bw/2};${W-pad-bw/2}" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="${y-14};${y-14}" dur="6s" repeatCount="indefinite"/></circle>`;
@@ -391,13 +393,13 @@ const svg=k=>`<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" ar
 const flow=st=>`<div class="flow">${st.map((x,i)=>`<div class="step${x.hi?' hi':''}"><small>Step ${i+1}</small><b>${x.t}</b><span>${x.d}</span></div>`).join('')}</div>`;
 const tags=t=>`<div class="tags">${t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
 const PR=[
-{id:'change360',title:'Change360: an AI-powered change management platform',short:'Change360',where:'Xerox, AI Automation Intern, summer 2026',
+{id:'change360',img:'change360-workflow.svg',title:'Change360: an AI-powered change management platform',short:'Change360',where:'Xerox, AI Automation Intern, summer 2026',
  blurb:'An in-house platform on the Microsoft Power Platform with Claude built in. It replaced a paid third-party tool, and the Change Management team uses it every day.',
  tags:['AI automation','LLMs','Power Platform','Power BI'],stack:['Microsoft Power Platform','Dataverse','Power Apps','Power Automate','Anthropic Messages API','Claude agents','Copilot Studio','Power BI','DAX'],
  secs:[
  ['TLDR',`<p class="tldr">I built Change360 from a blank page during my internship at Xerox. It runs on the Microsoft Power Platform, uses Claude through the Anthropic API, and replaced a paid change management tool. The team uses it every day.</p>`],
  ['The problem',`<p>The Change Management team was paying for a third-party tool and wanted their own. There was no spec. So I spent the first weeks learning how the team ran a change, from the first request to the final readiness check. Then I built the platform around that process instead of a generic list.</p>`],
- ['How it works',`<p>Five layers, all on the Microsoft 365 tools Xerox already had. Teams capture changes, Power Apps runs the workflow, Dataverse holds one auditable record, Claude adds the AI layer through the API, and Power BI turns it into insight.</p><p>Claude's output is written back to Dataverse, so people can review and correct it.</p>`],
+ ['How it works',`<p>Five layers, all on the Microsoft 365 tools Xerox already had. Teams capture changes, Power Apps runs the workflow, Dataverse holds one auditable record, Claude adds the AI layer through the API, and Power BI turns it into insight.</p><figure class="shot"><img src="change360-workflow.svg" alt="The Change360 workflow, from my internship presentation to Xerox leadership" loading="lazy"><figcaption>The Change360 workflow, from my internship presentation to Xerox leadership</figcaption></figure><p>Claude's output is written back to Dataverse, so people can review and correct it.</p>`],
  ['The data model',`<p>Four related Dataverse tables: projects, stakeholders, change impacts, and readiness assessments, plus a business area master list. The schema follows the team's change method, and every record is permission scoped and auditable.</p>`],
  ['The AI layer',`<ul><li>Power Automate HTTP actions call the Anthropic Messages API to generate project briefs, summarize records, analyze risk and readiness, and draft executive narratives. Results are saved back to the record.</li><li>Three Claude agents: an OCM Analyst agent for readiness scoring and adoption diagnosis, an OCM and project management hybrid agent with five stage gates, and a Change Comms agent.</li><li>Ask Change360, a Copilot Studio agent inside the app with five skills, answers plain-English questions over live Dataverse data. It is read only.</li></ul>`],
  ['Bulk upload',`<p>In a stakeholder demo, the team asked for a way to bring agent output into the app without retyping it. I built three bulk upload flows that parse tab-delimited files and create linked records.</p>`],
